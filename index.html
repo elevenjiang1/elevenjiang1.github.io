@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
-<head style="font-family: sans-serif">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Junnan Jiang's Homepage</title>
   <!-- <link rel="stylesheet" type="text/css" href="jiang.css"> -->
 
@@ -24,67 +26,69 @@
   <script type="text/javascript" src="./js/main.js"></script>
 </head>
 
-
-
-<body style="max-width: 850px;margin-left: auto;margin-right: auto; margin-bottom: 10px; font-family: sans-serif">
-  <table>
-    <tbody>
-      <tr>
-        <td style="padding:0 0 0 0"><img src="images/selfimage.jpg" style="width:300px" /></td>
-
-        <td style="vertical-align:top; padding: 0 0 0 50px">
-          <h1 style="font-size: 35px">
-            Junnan Jiang (蒋俊南)
-          </h1>
-          I am now a master student in Institute of Technology Sciences, Wuhan University. Advised by <a
-            style="color:coral" href="https://miaoli.github.io/"> <b>Prof. Miao Li</b></a>. My research areas include
-          robotic perception, grasping
-          and manipulation. I obtained my
-          bachelor's degree from School of Automation Engineering, University of Electronic Science and Technology of
-          China (UESTC) in 2021.
-          <p><b>Email:</b> elevenjiang8 [at] gmail [dot] com</p>
-          <p><b>Github:</b> <a style="color:gray" href="https://miaoli.github.io/"> https://github.com/elevenjiang1 </a>
-          </p>
-          <p><b>Research Interests:</b> Robotic Grasping, Computer Vision, Robotic Manipulation</p>
-
-        </td>
-        </td>
-    </tbody>
-  </table>
-
-  <table style="margin: 5px 00px">
-    <tr>
-      <td style="padding:0 20px 0px 10px;"><a href="https://github.com/elevenjiang1"><img src="images/github.png"
-            style="width: 70px; height: 70px;" /></a>
-      </td>
-      <td style="padding:0 15px 0px 10px;"><a href="https://www.youtube.com/channel/UCVz7Am0qZOhXDOiY-_waL_g"><img
-            src="images/youtube.png" style="width: 70px; height: 70px;" /></a>
-      </td>
-      <td style="padding:0 5px 0px 10px;"><a href="https://space.bilibili.com/85386038"><img src="images/bilibili.png"
-            style="width: 70px; height: 70px;" /></a>
-      </td>
-      <td style="padding:0 10px 0px 10px;"><a href="https://www.zhihu.com/people/jiang-jun-nan-76"><img
-            src="images/zhihu.jpeg" style="width: 70px; height: 70px;" /></a>
-      </td>
-      <td style="padding:0 50px 0px 80px;"><a style="color:red">中文版本个人简介: <a href="./publications/蒋俊南个人简历.pdf">
-            蒋俊南个人简历.pdf</a></a>
-      </td>
-
-
-    </tr>
-  </table>
-
-
-  <br>
-  <br>
+<body>
+  <header class="profile">
+    <div class="profile-media">
+      <img class="portrait" src="images/selfimage.jpg" width="1080" height="1101" alt="Junnan Jiang">
+      <nav class="profiles" aria-label="Social profiles">
+        <a href="https://github.com/elevenjiang1"><img src="images/github.png" alt="GitHub"></a>
+        <a href="https://www.youtube.com/channel/UCVz7Am0qZOhXDOiY-_waL_g"><img src="images/youtube.png" alt="YouTube"></a>
+        <a href="https://space.bilibili.com/85386038"><img src="images/bilibili.png" alt="Bilibili"></a>
+        <a href="https://www.zhihu.com/people/jiang-jun-nan-76"><img src="images/zhihu.jpeg" alt="Zhihu"></a>
+      </nav>
+    </div>
+    <div class="bio">
+      <h1>Junnan Jiang <span lang="zh-Hans">(蒋俊南)</span></h1>
+      <p>At <a href="#astribot">Astribot</a>, I build software for humanoid robots.</p>
+      <p>During my master’s studies at Wuhan University’s Institute of Technology Sciences, I worked with
+        <a href="https://miaoli.github.io/">Prof. Miao Li</a>. I earned my bachelor’s degree in 2021
+        from the School of Automation Engineering at the University of Electronic Science and Technology of China (UESTC).</p>
+      <p><b>Research interests:</b> Computer vision, robotic grasping and manipulation.</p>
+      <p class="contact"><b>Email:</b> elevenjiang8 [at] gmail [dot] com<br>
+        <b>GitHub:</b> <a href="https://github.com/elevenjiang1">https://github.com/elevenjiang1</a></p>
+    </div>
+  </header>
 
   <h2>Industry</h2>
-  <table style="width: 1000;margin: 0px 10px">
+  <article id="astribot">
+    <button class="photo" type="button" aria-haspopup="dialog" aria-label="Enlarge the Astribot photo">
+      <img src="images/astribot.jpg" width="5712" height="4284"
+           alt="Junnan Jiang with three Astribot robots holding red Spring Festival scrolls">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round">
+        <circle cx="10" cy="10" r="6.5" />
+        <path d="M15 15l6 6M7 10h6M10 7v6" />
+      </svg>
+    </button>
+    <div>
+      <h3>Astribot</h3>
+      <ul>
+        <li>Lead VR teleoperation, covering robot control, video passthrough, networking, and customer delivery.</li>
+        <li>Build the full stack for Astribot OS, an iOS-style app platform for robots, and ship apps to customers.</li>
+      </ul>
+    </div>
+  </article>
+
+  <dialog id="photo-viewer" aria-label="Astribot photo">
+    <form method="dialog"><button aria-label="Close photo" autofocus>×</button></form>
+  </dialog>
+  <script>
+    const photo = document.querySelector('#astribot .photo');
+    const viewer = document.getElementById('photo-viewer');
+    photo.addEventListener('click', () => {
+      if (!viewer.querySelector('img')) viewer.append(photo.querySelector('img').cloneNode());
+      viewer.showModal();
+    });
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer || event.target.tagName === 'IMG') viewer.close();
+    });
+  </script>
+
+  <table class="entries" role="presentation">
     <tbody>
       <tr>
-        <td style="width: 200px;padding:0 15px 40px 0;"><img src="images/Anker.png" width=256, height=200 />
-        </td>
-        <td style="vertical-align:top;font-size: 15px"><b>Anker</b>
+        <td><img class="company-logo" src="images/Anker.png" alt=""></td>
+        <td><b>Anker</b>
           <br />
           <ul>
             <li>Cleaning robot with robot arm.</li>
@@ -94,9 +98,8 @@
         </td>
       </tr>
       <tr>
-        <td style="width: 200px;padding:0 15px 40px 0;"><img src="images/HansRobot.png" width=256px, height=193px />
-        </td>
-        <td style="vertical-align:top;font-size: 15px"><b>Hans Robot</b>
+        <td><img src="images/HansRobot.png" alt=""></td>
+        <td><b>Hans Robot</b>
           <br />
           <ul>
             <li>Eye-on-Hand camera for internal wiring of robotic arms.</li>
@@ -108,31 +111,27 @@
         </td>
       </tr>
       <tr>
-        <tr>
-          <td style="width: 200px;padding:0 15px 40px 0;"><img src="images/ChessRobot.jpeg" width=256px, />
-          </td>
-          <td style="vertical-align:top;font-size: 15px"><b>Tencent RoboticsX Internship</b><br />
-            <ul>
-              <li>Responsible for the whole development process of the chess robot. Including system calibration,
-                chessboard
-                recognition, robot arm control, embedding development. And also participate in exhibition plaform
-                interaction design,
-                front-end UI display, chess algorithm deployment.</li>
-              <li>Use EMG signal to control dexterous hand (ShadowHand, AllegroHand) to play the piano.</li>
-            </ul>
-        </tr>
+        <td><img src="images/ChessRobot.jpeg" alt=""></td>
+        <td><b>Tencent RoboticsX Internship</b><br />
+          <ul>
+            <li>Responsible for the whole development process of the chess robot. Including system calibration,
+              chessboard
+              recognition, robot arm control, embedding development. And also participate in exhibition plaform
+              interaction design,
+              front-end UI display, chess algorithm deployment.</li>
+            <li>Use EMG signal to control dexterous hand (ShadowHand, AllegroHand) to play the piano.</li>
+          </ul>
+        </td>
+      </tr>
     </tbody>
   </table>
 
-
-
   <h2>Academia</h2>
-  <table style="width: 1000;margin: 0px 10px">
+  <table class="entries" role="presentation">
     <tbody>
       <tr>
-        <td style="width: 200px;padding:0 15px 40px 0;"><img src="images/ObjectInHand.png" width=256, height=200 />
-        </td>
-        <td style="vertical-align:top;font-size: 15px"><b>ObjectInHand Dataset</b> <a style="color:red"
+        <td><img src="images/ObjectInHand.png" alt=""></td>
+        <td><b>ObjectInHand Dataset</b> <a style="color:red"
             href="https://elevenjiang1.github.io/ObjectInHand-Dataset/">[Project Website]</a>
           <br />
           <ul>
@@ -145,10 +144,8 @@
         </td>
       </tr>
       <tr>
-        <td style="width: 200px;padding:0 15px 40px 0;"><img src="images/GraspingDatasetAugmentation.png" width=256px,
-            height=193px />
-        </td>
-        <td style="vertical-align:top;font-size: 15px"><b>Grasping Dataset Augmentation</b> <a style="color:red"
+        <td><img src="images/GraspingDatasetAugmentation.png" alt=""></td>
+        <td><b>Grasping Dataset Augmentation</b> <a style="color:red"
             href="./publications/GraspingDatasetAugmentation.pdf">[pdf]</a>
           <a style="color:red" href="https://youtu.be/Pn6tpSVu5aU">[video]</a><br />
           <ul>
@@ -162,10 +159,8 @@
         </td>
       </tr>
       <tr>
-      <tr>
-        <td style="width: 200px;padding:0 15px 40px 0;"><img src="images/Ultrasound-Robot.png" width=256, height=200 />
-        </td>
-        <td style="vertical-align:top;font-size: 15px"><b>Ultrasound Robot</b> <a style="color:red"
+        <td><img src="images/Ultrasound-Robot.png" alt=""></td>
+        <td><b>Ultrasound Robot</b> <a style="color:red"
             href="https://arxiv.org/abs/2307.13323">[pdf]</a>
           <br />
           <ul>
@@ -178,12 +173,8 @@
         </td>
       </tr>
       <tr>
-
-      <tr>
-      <tr>
-        <td style="width: 200px;padding:0 15px 40px 0;"><img src="images/GraspAda.png" width=256, height=200 />
-        </td>
-        <td style="vertical-align:top;font-size: 15px"><b>Grasping Ability Transfer</b> <a style="color:red"
+        <td><img src="images/GraspAda.png" alt=""></td>
+        <td><b>Grasping Ability Transfer</b> <a style="color:red"
             href="https://ieeexplore.ieee.org/document/10160213">[pdf]</a>
           <br />
           <ul>
@@ -197,8 +188,8 @@
       </tr>
 
       <tr>
-        <td style="width: 200px;padding:0 15px 40px 0;"><img src="images/RM-BigPicture-All.png" width=256px, /></td>
-        <td style="vertical-align:top;font-size: 15px"><b>Robotmaster Competition</b> <a style="color:red"
+        <td><img src="images/RM-BigPicture-All.png" alt=""></td>
+        <td><b>Robotmaster Competition</b> <a style="color:red"
             href="https://www.bilibili.com/video/BV1Sf4y117MZ">[video]</a>
           <a style="color:red" href="https://github.com/elevenjiang1/RoboMaster2020-OnePointFive">[code]</a><br />
           <ul>
@@ -215,7 +206,7 @@
               and capture the projectile launch distribution with a high frame rate camera, and gain experience in
               machining methods and project schedule management.</li>
           </ul>
-          <br>
+        </td>
       </tr>
     </tbody>
   </table>
@@ -365,7 +356,7 @@
           </div>
         </div>
         <!--Portfolio Item-->
-        <div class="col-lg-40 col-md-60 item travel" style="position: absolute; left: 0px; top: 0px; display: none;">
+        <div class="col-12 item travel" style="position: absolute; left: 0px; top: 0px; display: none;">
           <div class="item-content">
             <img src="./images/TravelMap.jpg" alt="">
             <div class="item-overlay">
@@ -379,20 +370,9 @@
 
       </div>
     </div>
-    </div>
   </section>
   <!--Portfolio Section End-->
 
-
-
+  <footer>© Junnan Jiang. All rights reserved</footer>
 </body>
-
-<br>
-<br>
-<br>
-<br>
-
-<p style="text-align: center;font-size: 12px">&copyJunnan Jiang. All rights reserved</p>
-
-
 </html>

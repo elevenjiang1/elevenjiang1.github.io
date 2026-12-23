@@ -33,10 +33,7 @@
 * {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    padding: 4;
-    margin: 4;
     text-decoration: none !important;
-    outline: none !important;
 }
 
 h1,
@@ -60,7 +57,7 @@ a:focus {
 }
 
 body {
-    font-family: "Raleway", san-serif;
+    font-family: Arial, "Noto Sans CJK SC", sans-serif;
     position: relative;
     font-size: 16px;
     line-height: 1.65;
@@ -71,7 +68,7 @@ body {
 p {
     font-size: 16px;
     line-height: 1.65;
-    font-family: "Open Sans", sans-serif;
+    font-family: inherit;
 }
 
 span {
@@ -88,6 +85,10 @@ span {
     padding-bottom: 70px !important;
 }
 /* portfolio */
+.portfolio-items {
+    overflow-x: clip;
+}
+
 section.portfolio .portfolio-filter {
     margin-bottom: 40px;
 }
@@ -229,4 +230,231 @@ section.portfolio .portfolio-items .item .item-content:hover .item-overlay .icon
     -ms-transform: translateY(0);
     transform: translateY(0);
     opacity: 1;
+}
+
+/* Profile and work */
+body {
+    --media: 31%;
+    --gutter: 4%;
+    max-width: 850px;
+    width: calc(100% - 40px);
+    margin: 32px auto;
+}
+
+:focus-visible {
+    outline: 3px solid #206ead !important;
+    outline-offset: 3px;
+}
+
+.profile, #astribot {
+    display: grid;
+    grid-template-columns: var(--media) 1fr;
+    column-gap: var(--gutter);
+    align-items: center;
+}
+
+.profile h1 {
+    font-size: clamp(26px, 4vw, 35px);
+    margin-bottom: 12px;
+}
+
+.bio p {
+    margin: 0 0 12px;
+}
+
+.bio p:last-child {
+    margin-bottom: 0;
+}
+
+.bio p:not(.contact) a {
+    white-space: nowrap;
+    color: #a13b1c;
+    font-weight: 600;
+}
+
+.contact a {
+    overflow-wrap: anywhere;
+}
+
+.bio a:hover, .entries a:hover {
+    text-decoration: underline !important;
+}
+
+.portrait {
+    display: block;
+    width: 94%;
+    margin: 0 auto;
+}
+
+.profiles {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.profiles img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+body > h2 {
+    margin: 42px 0 20px;
+}
+
+#astribot {
+    margin-bottom: 32px;
+    scroll-margin-top: 28px;
+}
+
+#astribot h3 {
+    font-weight: bold;
+    line-height: inherit;
+    margin: 0;
+}
+
+.photo {
+    display: block;
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.photo svg, #photo-viewer button {
+    position: absolute;
+    right: 8px;
+    color: white;
+    background: rgb(0 0 0 / 66%);
+    border: 0;
+    border-radius: 50%;
+}
+
+.photo svg {
+    top: 8px;
+    padding: 5px;
+}
+
+#photo-viewer {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    max-width: 96vw;
+    max-height: 94vh;
+    background: transparent;
+}
+
+#photo-viewer::backdrop {
+    background: rgb(0 0 0 / 85%);
+}
+
+#photo-viewer img {
+    display: block;
+    width: auto;
+    max-width: 96vw;
+    max-height: 94vh;
+    cursor: zoom-out;
+}
+
+#photo-viewer button {
+    top: 8px;
+    width: 40px;
+    height: 40px;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#astribot, .entries {
+    font-size: 15px;
+}
+
+.entries {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.entries td {
+    vertical-align: top;
+    padding: 0;
+}
+
+.entries tr:not(:last-child) td {
+    padding-bottom: 30px;
+}
+
+.entries td:first-child {
+    width: calc(var(--media) + var(--gutter));
+    padding-right: var(--gutter);
+}
+
+#astribot h3, .entries td > b {
+    color: #222;
+    font-size: 17px;
+}
+
+#astribot ul, .entries ul {
+    margin: 4px 0 0;
+    padding-left: 20px;
+}
+
+.entries .company-logo {
+    display: block;
+    max-width: 190px;
+    margin: 6px auto 0;
+}
+
+footer {
+    text-align: center;
+    font-size: 12px;
+}
+
+@media (max-width: 680px) {
+    body {
+        margin-top: 20px;
+    }
+
+    .profile, #astribot {
+        grid-template-columns: 100%;
+        row-gap: 18px;
+    }
+
+    .profile h1 {
+        text-align: center;
+    }
+
+    .portrait {
+        width: 146px;
+    }
+
+    .profiles {
+        margin-top: 12px;
+    }
+
+    .profiles img {
+        width: 32px;
+        height: 32px;
+    }
+
+    body > h2 {
+        margin: 32px 0 16px;
+        font-size: 27px;
+    }
+
+    .entries, .entries tbody, .entries tr, .entries td {
+        display: block;
+    }
+
+    .entries tr td:first-child {
+        width: 100%;
+        padding: 0 0 14px;
+        text-align: center;
+    }
+
+    .entries td img {
+        max-height: 260px;
+        object-fit: contain;
+    }
 }
