@@ -406,6 +406,18 @@ body > h2 {
     margin: 6px auto 0;
 }
 
+#grasping-dataset-augmentation {
+    scroll-margin-top: 24px;
+}
+
+#grasping-dataset-augmentation a {
+    color: #bd211a;
+}
+
+#grasping-dataset-augmentation li {
+    margin-top: 10px;
+}
+
 footer {
     text-align: center;
     font-size: 12px;
